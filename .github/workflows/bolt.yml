@@ -13,7 +13,7 @@ jobs:
       # git-bolt v2 is on main but not released yet, so build it.
       GIT_BOLT_REV: 592efa73e122669c826e6b9a5f9c9a62e06c87c5
     steps:
-      - uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608 # v4.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Build git-bolt at a pinned commit
