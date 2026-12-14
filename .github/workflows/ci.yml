@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   call-publisher:
-    uses: smk762/bolt-trial-publisher/.github/workflows/hello.yml@e199472452f8352bf7a633b0cc5db137f8d05628 # v0.3.0
+    uses: smk762/bolt-trial-publisher/.github/workflows/hello.yml@38b74400c837d6575f3232f211c6b36433027d78 # v0.4.0
     with:
       who: bolt-trial-consumer
   build:
