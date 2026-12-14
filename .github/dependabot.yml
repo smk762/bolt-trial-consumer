@@ -1,4 +1,4 @@
-version: 2
+# Re-run after publisher releases (v0.2.0, v0.4.0).
 updates:
   - package-ecosystem: github-actions
     directory: /
