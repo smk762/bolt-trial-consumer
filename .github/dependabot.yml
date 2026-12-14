@@ -1,7 +1,9 @@
-# Re-run after the publisher published v0.2.0.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: daily
+    # Sandbox only: bump to a release the moment it is published (the default holds new releases back 3 days).
+    cooldown:
+      default-days: 0
