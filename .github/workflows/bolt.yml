@@ -10,8 +10,8 @@ jobs:
   check-pins:
     runs-on: ubuntu-24.04
     env:
-      # git-bolt has no release or Linux binary for this commit yet, so build it.
-      GIT_BOLT_REV: 3f97e196a98cabbd73fda2e4303a17f55bf4a583
+      # git-bolt v2 is on main but not released yet, so build it.
+      GIT_BOLT_REV: 592efa73e122669c826e6b9a5f9c9a62e06c87c5
     steps:
       - uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608 # v4.1.0
         with:
@@ -19,11 +19,10 @@ jobs:
       - name: Build git-bolt at a pinned commit
         run: |
           git --version
-          rustc --version
           time cargo install --locked --git https://github.com/servil-software-factory/git-bolt --rev "$GIT_BOLT_REV" git-bolt
           git bolt --version
-      - name: check-pins (publisher via signed tags, third-party via .bolt.lock, no cache)
-        run: |
-          time git bolt check-pins .github/workflows \
-            --signed-tag-repo smk762/bolt-trial-publisher=.github/allowed_signers \
-            --lockfile .bolt.lock
+      - name: Trust only the publisher's release key
+        # v2 hands signature checks to git verify-tag, so the signer list is ordinary git config.
+        run: git config --global gpg.ssh.allowedSignersFile "$GITHUB_WORKSPACE/.github/allowed_signers"
+      - name: git bolt verify pins (.bolt/policy + .bolt/pins.lock, depth-1 tree checks)
+        run: time git bolt verify pins

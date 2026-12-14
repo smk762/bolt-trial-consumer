@@ -1,0 +1,5 @@
+# git-bolt-policy-v2
+unlisted = error
+signed-tag smk762/bolt-trial-publisher tree
+pin actions/checkout tree
+pin actions/setup-python tree
